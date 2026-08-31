@@ -1,13 +1,29 @@
 # TDA4VM ADAS ECU Cybersecurity Requirements
 
-🔗 **[Browse the live site](https://vinodneelakantam.github.io/Sec_Concepts_Req_tracability/)**
-(rendered docs with navigation and Mermaid diagrams, published via GitHub Pages from `main`).
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 
 A collection of automotive cybersecurity requirements documents for a TDA4VM (TI Jacinto 7 /
 J721E) ADAS ECU. It's a learning and interview-prep resource for grounding automotive
 cybersecurity concepts in real hardware/firmware facts (TI TISCI mailbox APIs, DMSC, SA2UL,
 TIFS, eFuse/OTP, etc.) rather than generic textbook descriptions, following established
 standards vocabulary (ISO 21434, ISO 14229 UDS, AUTOSAR SecOC).
+
+## Purpose
+
+"Requirements traceability" here means every requirement ID in every `TDA4VM_*_Requirements.md`
+document can be traced back to a TARA (Threat Analysis and Risk Assessment) risk-treatment
+decision, and forward through a fixed ID chain - CSG → FSC → FSR → SYSR → TSC → TSR → HWR/SWR →
+HSI - down to a concrete register/API/message-level contract. The [traceability-matrix
+skill](.github/skills/traceability-matrix) and [requirements-review
+skill](.github/skills/requirements-review) in this repo cross-check that every ID is declared,
+referenced consistently across documents, and free of orphaned or colliding IDs.
+
+## Live Site
+
+🔗 **[https://vinodneelakantam.github.io/Sec_Concepts_Req_tracability/](https://vinodneelakantam.github.io/Sec_Concepts_Req_tracability/)**
+
+Rendered docs with navigation and Mermaid diagrams, published via GitHub Pages (Jekyll) from
+`main`.
 
 ## What's in here
 
@@ -40,6 +56,33 @@ graph LR
     HWR --> HSI["HSI (Hardware-Software Interface)"]
     SWR --> HSI
 ```
+
+## Repo structure
+
+| Path | Covers |
+|---|---|
+| [`index.md`](index.md) | Site home / ECU selector |
+| [`Parking/index.md`](Parking/index.md) | Parking Assist / Surround View System (SVS) ECU: links to all nine `TDA4VM_*_Requirements.md` docs (secure/authentic boot, JTAG, SecureAccess, SecOC, secure logging, OTA/FOTA/SOTA, secure reprogramming, RTMD, secure storage) plus the TARA dashboard |
+| [`Parking/Vulnerability_Analysis/`](Parking/Vulnerability_Analysis) | Vulnerability management process requirements doc and the SVS/Parking Assist vulnerability analysis report + evidence |
+| [`Parking/TARA/Ref/`](Parking/TARA/Ref) | TARA dashboard (HTML) |
+| [`SDV/index.md`](SDV/index.md) | Software Defined Vehicle ECU section (content TBD) |
+| [`_layouts/default.html`](_layouts/default.html), [`_config.yml`](_config.yml) | Jekyll layout and site configuration used to render this repo as the GitHub Pages site |
+| [`assets/diagrams/`](assets/diagrams) | Rendered Mermaid sequence diagrams (PNG) embedded in the requirements docs |
+| [`tools/`](tools) | Build scripts: static single-file HTML export and Mermaid diagram rendering |
+
+## Viewing the site locally
+
+The site is a Jekyll project (see `_config.yml` and `_layouts/default.html`), so the easiest way
+to browse it locally with the same navigation/rendering as the live site is:
+
+```sh
+bundle exec jekyll serve
+```
+
+then open `http://localhost:4000/Sec_Concepts_Req_tracability/` in a browser. Without Jekyll
+installed, you can still read every document directly as Markdown (`index.md`,
+`Parking/index.md`, `Parking/TDA4VM_*_Requirements.md`, `SDV/index.md`) in any editor or Markdown
+viewer, or download the fully self-contained offline HTML export described below.
 
 ## Offline single-file export
 
